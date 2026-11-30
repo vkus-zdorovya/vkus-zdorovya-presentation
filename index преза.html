@@ -1,0 +1,899 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Вкус здоровья</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;700;800&display=swap">
+<style>
+/* Слайды 16:9: сцена вписывается в окно, размеры — в долях её ширины (cqw). На телефоне слайды идут лентой. */
+:root {
+  --bg: #eef5ea;          /* светлый листовой фон */
+  --stage: #f7fbf4;       /* слайд */
+  --ink: #14261a;         /* тёмная зелень вместо чёрного */
+  --muted: #4c6352;
+  --leaf: #2f6e34;        /* фирменный зелёный */
+  --lime: #b7df84;        /* акцент «яблоко» */
+  --card: #ffffff;
+  --line: #d4e5cc;
+  --good: #2f7d3a;
+  --bad: #b8452f;
+  --deep: #17361f;        /* тёмные слайды */
+  --fill: #2f6e34;        /* заливка под светлый текст — одинаковая в обеих темах */
+  --deep-ink: #e9f4e3;
+  --deep-muted: #a9c9a7;
+  --font-display: "Unbounded", "Trebuchet MS", sans-serif;
+  --font-body: "Manrope", "Segoe UI", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0c1610; --stage: #122017; --ink: #e6f1e1; --muted: #a2bba3; --leaf: #8fd18f; --lime: #b7df84;
+    --card: #1a2c20; --line: #2c4433; --good: #8fd18f; --bad: #f0907a; --deep: #0a140d; --deep-ink: #e9f4e3; --deep-muted: #a9c9a7;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0c1610; --stage: #122017; --ink: #e6f1e1; --muted: #a2bba3; --leaf: #8fd18f; --lime: #b7df84;
+  --card: #1a2c20; --line: #2c4433; --good: #8fd18f; --bad: #f0907a; --deep: #0a140d; --deep-ink: #e9f4e3; --deep-muted: #a9c9a7;
+  color-scheme: dark;
+}
+
+html, body { height: 100%; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--font-body); margin: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 12px; box-sizing: border-box; overflow: hidden;
+}
+* { box-sizing: border-box; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
+
+/* ---------- сцена ---------- */
+.stage {
+  container-type: inline-size;
+  position: relative;
+  width: min(100%, calc((100vh - 100px) * 16 / 9));
+  aspect-ratio: 16 / 9;
+  max-width: 100%;
+  border-radius: 22px; overflow: hidden;
+  background: var(--stage);
+  box-shadow: 0 30px 80px -40px rgba(20, 54, 30, .45), 0 0 0 1px var(--line);
+}
+.slide {
+  position: absolute; inset: 0; padding: 5.5cqw 6.5cqw 6cqw;
+  display: flex; flex-direction: column; gap: 2.2cqw;
+  opacity: 0; visibility: hidden; transform: translateY(1.2cqw);
+  transition: opacity .45s ease, transform .45s ease, visibility 0s linear .45s;
+}
+.slide.active { opacity: 1; visibility: visible; transform: none; transition: opacity .45s ease, transform .45s ease; }
+.slide.dark { background: var(--deep); color: var(--deep-ink); }
+.slide.dark .muted { color: var(--deep-muted); }
+
+.eyebrow { font: 700 1.05cqw/1 var(--font-body); letter-spacing: .18em; text-transform: uppercase; color: var(--leaf); margin: 0; }
+.dark .eyebrow { color: var(--lime); }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; letter-spacing: -.01em; }
+h2 { font-size: 3.4cqw; line-height: 1.08; font-weight: 700; }
+h3 { font-size: 1.55cqw; line-height: 1.2; font-weight: 700; }
+p { margin: 0; }
+.lead { font-size: 1.6cqw; line-height: 1.45; max-width: 60ch; }
+.muted { color: var(--muted); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.small { font-size: 1.15cqw; line-height: 1.4; }
+.num { font-family: var(--font-display); font-weight: 800; }
+
+.page-no { position: absolute; right: 3cqw; bottom: 2.4cqw; font: 600 1cqw/1 var(--font-body); color: var(--muted); font-variant-numeric: tabular-nums; }
+.dark .page-no { color: var(--deep-muted); }
+
+/* ---------- 1. обложка ---------- */
+.cover { justify-content: center; gap: 2.6cqw; }
+.cover-top { display: flex; align-items: center; gap: 2cqw; }
+.cover-top svg { width: 9cqw; height: 9cqw; flex-shrink: 0; filter: drop-shadow(0 1.2cqw 1.6cqw rgba(0,0,0,.25)); }
+.cover h1 { font-size: 6.8cqw; line-height: .95; font-weight: 800; }
+.cover h1 span { color: var(--lime); }
+.cover .lead { font-size: 1.9cqw; color: var(--deep-muted); max-width: 46ch; }
+.facts { display: flex; gap: 1.2cqw; flex-wrap: wrap; }
+.fact { border: 1px solid rgba(183, 223, 132, .35); border-radius: 999px; padding: .9cqw 1.6cqw; font-size: 1.25cqw; font-weight: 700; }
+.fact b { color: var(--lime); }
+.cover-url { position: absolute; left: 6.5cqw; bottom: 3cqw; font-size: 1.2cqw; color: var(--deep-muted); }
+.orb { position: absolute; right: -8cqw; top: -10cqw; width: 46cqw; height: 46cqw; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, rgba(183,223,132,.32), rgba(47,110,52,.12) 55%, transparent 70%); pointer-events: none; }
+
+/* ---------- 2. мифы ---------- */
+.myths { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.2cqw; flex: 1; min-height: 0; }
+.myth {
+  position: relative; border: none; padding: 0; background: none; cursor: pointer; text-align: left; perspective: 80cqw; min-height: 0;
+}
+.myth-inner { position: absolute; inset: 0; transition: transform .6s cubic-bezier(.2,.7,.2,1); transform-style: preserve-3d; }
+.myth.open .myth-inner { transform: rotateY(180deg); }
+.face { position: absolute; inset: 0; border-radius: 1.4cqw; padding: 1.6cqw; display: flex; flex-direction: column; gap: 1cqw; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.face.front { background: var(--card); border: 1px solid var(--line); }
+.face.back { background: var(--fill); color: #f3faee; transform: rotateY(180deg); }
+.tag { align-self: flex-start; font: 800 .95cqw/1 var(--font-body); letter-spacing: .12em; text-transform: uppercase; padding: .55cqw .9cqw; border-radius: 999px; }
+.front .tag { background: rgba(184, 69, 47, .12); color: var(--bad); }
+.back .tag { background: rgba(255,255,255,.18); color: #f3faee; }
+.face h3 { font-size: 1.5cqw; }
+.face p { font-size: 1.15cqw; line-height: 1.42; }
+.face .hint { margin-top: auto; font-size: 1cqw; color: var(--muted); font-weight: 700; }
+.back .hint { color: rgba(243,250,238,.75); }
+
+/* ---------- 3. функции ---------- */
+.feature-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 2.4cqw; flex: 1; min-height: 0; }
+.feature-list { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1cqw; align-content: start; }
+.feat { background: var(--card); border: 1px solid var(--line); border-radius: 1.2cqw; padding: 1.3cqw 1.4cqw; display: flex; flex-direction: column; gap: .5cqw; }
+.feat h3 { font-size: 1.3cqw; display: flex; align-items: center; gap: .7cqw; }
+.feat .ico { width: 2.4cqw; height: 2.4cqw; border-radius: .7cqw; background: var(--lime); color: #14261a; display: grid; place-items: center; font-size: 1.2cqw; flex-shrink: 0; }
+.feat p { font-size: 1.08cqw; line-height: 1.4; color: var(--muted); }
+.bmi { background: var(--deep); color: var(--deep-ink); border-radius: 1.6cqw; padding: 2cqw; display: flex; flex-direction: column; gap: 1.2cqw; }
+.bmi .eyebrow { color: var(--lime); }
+.bmi h3 { font-size: 1.9cqw; }
+.bmi-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1cqw; }
+.bmi label { display: flex; flex-direction: column; gap: .5cqw; font-size: 1.05cqw; font-weight: 700; color: var(--deep-muted); }
+.bmi input[type="range"] { width: 100%; accent-color: var(--lime); height: 1.6cqw; }
+.bmi output { font: 800 1.7cqw/1 var(--font-display); color: var(--deep-ink); }
+.bmi-result { display: flex; align-items: baseline; gap: 1.2cqw; margin-top: auto; }
+.bmi-value { font: 800 6cqw/1 var(--font-display); color: var(--lime); font-variant-numeric: tabular-nums; }
+.bmi-cat { font-size: 1.5cqw; font-weight: 800; }
+.scale { position: relative; height: 1.1cqw; border-radius: 999px; background: linear-gradient(90deg, #7fb3e0 0 14%, #8fd18f 14% 46%, #f2c35b 46% 68%, #ee8a5c 68% 100%); }
+.scale i { position: absolute; top: 50%; width: 1.8cqw; height: 1.8cqw; border-radius: 50%; background: var(--deep-ink); border: .35cqw solid var(--deep); transform: translate(-50%, -50%); transition: left .3s ease; }
+.scale-labels { display: flex; justify-content: space-between; font-size: .95cqw; color: var(--deep-muted); font-variant-numeric: tabular-nums; }
+.formula { font-size: 1.05cqw; color: var(--deep-muted); }
+
+/* ---------- 4. персонализация ---------- */
+.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6cqw; flex: 1; min-height: 0; }
+.col { background: var(--card); border: 1px solid var(--line); border-radius: 1.6cqw; padding: 2cqw; display: flex; flex-direction: column; gap: 1.1cqw; }
+.col .big { font: 800 4.4cqw/1 var(--font-display); color: var(--leaf); }
+.col ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .8cqw; }
+.col li { font-size: 1.2cqw; line-height: 1.35; padding-left: 1.6cqw; position: relative; }
+.col li::before { content: ""; position: absolute; left: 0; top: .5cqw; width: .7cqw; height: .7cqw; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 .2cqw var(--leaf); }
+.chips { display: flex; flex-wrap: wrap; gap: .6cqw; }
+.chip { font-size: 1cqw; font-weight: 700; padding: .5cqw .9cqw; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); cursor: pointer; transition: background .2s, color .2s; }
+.chip[aria-pressed="true"] { background: var(--leaf); color: var(--stage); border-color: var(--leaf); }
+.recipe-count { font-size: 1.1cqw; color: var(--muted); }
+.recipe-count b { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+/* ---------- 6. сравнение ---------- */
+.cmp { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 1.2cqw; background: var(--card); border: 1px solid var(--line); border-radius: 1.4cqw; overflow: hidden; }
+.cmp th, .cmp td { padding: 1cqw 1.3cqw; text-align: center; border-bottom: 1px solid var(--line); }
+.cmp tr:last-child td { border-bottom: none; }
+.cmp th { font-size: 1.05cqw; font-weight: 800; color: var(--muted); background: var(--bg); }
+.cmp th:first-child, .cmp td:first-child { text-align: left; font-weight: 700; }
+.cmp th.us { background: var(--fill); color: #f3faee; font-family: var(--font-display); font-size: 1.15cqw; }
+.cmp td.us { background: rgba(183, 223, 132, .22); font-weight: 800; }
+.yes { color: var(--good); font-weight: 800; }
+.part { color: var(--muted); }
+.no { color: var(--bad); }
+
+/* ---------- 7. опрос ---------- */
+.quiz { display: grid; grid-template-columns: 1fr 1.5fr; gap: 3cqw; flex: 1; min-height: 0; }
+.quiz-side { display: flex; flex-direction: column; gap: 1.4cqw; }
+.dots { display: flex; gap: .6cqw; }
+.dots span { width: 2.2cqw; height: .7cqw; border-radius: 999px; background: rgba(233, 244, 227, .18); transition: background .3s; }
+.dots span.ok { background: var(--lime); }
+.dots span.bad { background: #ee8a5c; }
+.dots span.now { background: var(--deep-ink); }
+.score { font: 800 7cqw/1 var(--font-display); color: var(--lime); font-variant-numeric: tabular-nums; }
+.quiz-card { background: rgba(233, 244, 227, .06); border: 1px solid rgba(183, 223, 132, .25); border-radius: 1.8cqw; padding: 2.4cqw; display: flex; flex-direction: column; gap: 1.4cqw; }
+.q-num { font-size: 1.05cqw; color: var(--deep-muted); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.q-text { font: 700 2.1cqw/1.2 var(--font-display); text-wrap: balance; }
+.options { display: grid; grid-template-columns: 1fr 1fr; gap: .9cqw; }
+.opt { text-align: left; padding: 1.1cqw 1.4cqw; border-radius: 1cqw; border: 1px solid rgba(183, 223, 132, .35); background: rgba(233, 244, 227, .04); color: var(--deep-ink); font-size: 1.35cqw; font-weight: 700; cursor: pointer; transition: background .2s, border-color .2s, transform .15s; }
+.opt:hover:not(:disabled) { background: rgba(183, 223, 132, .14); transform: translateY(-.15cqw); }
+.opt:disabled { cursor: default; }
+.opt.right { background: var(--lime); border-color: var(--lime); color: #14261a; }
+.opt.wrong { background: rgba(238, 138, 92, .22); border-color: #ee8a5c; }
+.explain { font-size: 1.2cqw; line-height: 1.45; color: var(--deep-muted); min-height: 3.6cqw; }
+.explain b { color: var(--deep-ink); }
+.quiz-actions { display: flex; gap: 1cqw; margin-top: auto; }
+.btn { border: none; border-radius: 999px; padding: 1cqw 2cqw; font-size: 1.2cqw; font-weight: 800; cursor: pointer; background: var(--lime); color: #14261a; }
+.btn.ghost { background: transparent; color: var(--deep-ink); border: 1px solid rgba(183, 223, 132, .45); }
+.btn:disabled { opacity: .4; cursor: default; }
+
+/* ---------- 9. почему мы ---------- */
+.why { display: grid; grid-template-columns: 1fr 1.25fr; gap: 3cqw; flex: 1; align-items: center; }
+.why h2 { font-size: 4.2cqw; }
+.why h2 span { color: var(--leaf); }
+.reasons { display: grid; gap: 1cqw; }
+.reason { display: grid; grid-template-columns: 4.4cqw 1fr; gap: 1.2cqw; align-items: center; padding: 1.1cqw 1.4cqw; background: var(--card); border: 1px solid var(--line); border-radius: 1.2cqw; }
+.reason .num { font-size: 2.2cqw; color: var(--leaf); }
+.reason h3 { font-size: 1.35cqw; }
+.reason p { font-size: 1.08cqw; color: var(--muted); line-height: 1.35; margin-top: .2cqw; }
+
+/* ---------- живые примеры на тёмной карточке (предпочтения, челлендж, роли) ---------- */
+.demo { background: var(--deep); color: var(--deep-ink); border-radius: 1.6cqw; padding: 1.8cqw; display: flex; flex-direction: column; gap: 1cqw; min-height: 0; }
+.demo .eyebrow { color: var(--lime); }
+.demo h3 { font-size: 1.5cqw; }
+.demo .muted { color: var(--deep-muted); }
+.demo .chip { background: rgba(233, 244, 227, .06); border-color: rgba(233, 244, 227, .3); color: var(--deep-ink); }
+.demo .chip[aria-pressed="true"] { background: var(--lime); color: #14261a; border-color: var(--lime); }
+.fit { display: flex; align-items: baseline; gap: 1cqw; }
+.fit .num { font-size: 4.2cqw; line-height: 1; color: var(--lime); font-variant-numeric: tabular-nums; }
+.fit span { font-size: 1.12cqw; color: var(--deep-muted); line-height: 1.3; }
+.scan { border-radius: 1cqw; padding: 1cqw 1.2cqw; font-size: 1.12cqw; line-height: 1.4; background: rgba(233, 244, 227, .08); border: 1px solid rgba(233, 244, 227, .22); margin-top: auto; transition: background .3s, border-color .3s; }
+.scan.bad { background: rgba(238, 138, 92, .2); border-color: #ee8a5c; }
+.scan b { display: block; }
+.swatches { display: flex; gap: .8cqw; flex-wrap: wrap; align-items: center; }
+.swatch { width: 2.7cqw; height: 2.7cqw; border-radius: 50%; border: .28cqw solid var(--card); box-shadow: 0 0 0 1px var(--line); cursor: pointer; padding: 0; transition: transform .15s; }
+.swatch:hover { transform: scale(1.12); }
+.swatch[aria-pressed="true"] { box-shadow: 0 0 0 .28cqw var(--leaf); }
+.week { display: grid; grid-template-columns: repeat(7, 1fr); gap: .7cqw; }
+.week i { aspect-ratio: 1; border-radius: 50%; border: .2cqw dashed rgba(233, 244, 227, .35); display: grid; place-items: center; font-style: normal; font-weight: 800; font-size: 1.2cqw; color: var(--deep-muted); transition: background .3s, transform .3s, color .3s; }
+.week i.on { background: var(--lime); border-style: solid; border-color: var(--lime); color: #14261a; transform: scale(1.06); }
+.demo-actions { display: flex; gap: .8cqw; align-items: center; flex-wrap: wrap; }
+.earned { display: flex; gap: .7cqw; flex-wrap: wrap; margin-top: auto; }
+.earned span { font-size: 1.02cqw; font-weight: 700; padding: .6cqw 1cqw; border-radius: 999px; border: 1px solid rgba(233, 244, 227, .3); opacity: .4; filter: grayscale(1); transition: opacity .4s, filter .4s, background .4s; }
+.earned span.on { opacity: 1; filter: none; background: rgba(233, 244, 227, .14); }
+
+/* ---------- как устроено ---------- */
+.tech { display: grid; grid-template-columns: 1.4fr 1fr; gap: 2.2cqw; flex: 1; min-height: 0; }
+.tech-left { display: flex; flex-direction: column; gap: 1.3cqw; min-width: 0; }
+.flow { display: grid; grid-template-columns: 1fr auto 1.15fr auto 1fr; gap: .8cqw; align-items: stretch; }
+.node { background: var(--card); border: 1px solid var(--line); border-radius: 1.2cqw; padding: 1.2cqw; display: flex; flex-direction: column; gap: .5cqw; min-width: 0; }
+.node.main { background: var(--fill); color: #f3faee; border-color: var(--fill); }
+.node b { font-family: var(--font-display); font-size: 1.12cqw; }
+.node span { font-size: 1cqw; line-height: 1.38; }
+.flow .arrow { align-self: center; font-size: 1.6cqw; color: var(--leaf); }
+.nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1cqw; }
+.nums div { background: var(--card); border: 1px solid var(--line); border-radius: 1.2cqw; padding: 1.1cqw 1.2cqw; display: flex; flex-direction: column; gap: .4cqw; }
+.nums .num { font-size: 2.6cqw; line-height: 1; color: var(--leaf); font-variant-numeric: tabular-nums; }
+.nums span:last-child { font-size: 1cqw; color: var(--muted); line-height: 1.3; }
+.access { list-style: none; margin: 0; padding: 0; display: grid; gap: .6cqw; }
+.access li { display: grid; grid-template-columns: 1.8cqw 1fr; gap: .7cqw; font-size: 1.1cqw; line-height: 1.35; align-items: start; }
+.access li.no { color: var(--deep-muted); }
+.access small { display: block; font-size: .95cqw; color: var(--deep-muted); }
+
+/* ---------- цвет сайта: работает и здесь ---------- */
+body[data-accent="ocean"] { --leaf: #1f6f8b; --fill: #1f6f8b; --lime: #9fdccf; --deep: #12333f; }
+body[data-accent="berry"] { --leaf: #a03a68; --fill: #a03a68; --lime: #f0b3c9; --deep: #3a1628; }
+body[data-accent="citrus"] { --leaf: #a85412; --fill: #a85412; --lime: #f3cf7a; --deep: #3d2410; }
+body[data-accent="lavender"] { --leaf: #5b4bb0; --fill: #5b4bb0; --lime: #c9bdf2; --deep: #221c47; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body[data-accent="ocean"] { --leaf: #7fc8de; --deep: #081a20; }
+  :root:not([data-theme="light"]) body[data-accent="berry"] { --leaf: #eea0c0; --deep: #1f0b15; }
+  :root:not([data-theme="light"]) body[data-accent="citrus"] { --leaf: #efb46a; --deep: #1f1208; }
+  :root:not([data-theme="light"]) body[data-accent="lavender"] { --leaf: #b3a6f0; --deep: #110e26; }
+}
+:root[data-theme="dark"] body[data-accent="ocean"] { --leaf: #7fc8de; --deep: #081a20; }
+:root[data-theme="dark"] body[data-accent="berry"] { --leaf: #eea0c0; --deep: #1f0b15; }
+:root[data-theme="dark"] body[data-accent="citrus"] { --leaf: #efb46a; --deep: #1f1208; }
+:root[data-theme="dark"] body[data-accent="lavender"] { --leaf: #b3a6f0; --deep: #110e26; }
+
+/* ---------- управление ---------- */
+.bar { display: flex; align-items: center; gap: 10px; width: min(100%, calc((100vh - 100px) * 16 / 9)); }
+.nav-btn { width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line); background: var(--stage); cursor: pointer; font-size: 18px; display: grid; place-items: center; flex-shrink: 0; }
+.nav-btn:disabled { opacity: .35; cursor: default; }
+.progress { flex: 1; height: 6px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.progress i { display: block; height: 100%; background: var(--leaf); width: 0; transition: width .35s ease; }
+.counter { font: 700 14px/1 var(--font-body); color: var(--muted); font-variant-numeric: tabular-nums; min-width: 44px; text-align: right; }
+.tool-btn { border: 1px solid var(--line); background: var(--stage); border-radius: 999px; padding: 10px 14px; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.notes { width: min(100%, calc((100vh - 100px) * 16 / 9)); max-height: 30vh; overflow-y: auto; background: var(--stage); border: 1px solid var(--line); border-radius: 16px; padding: 16px 20px; font-size: 15px; line-height: 1.55; }
+.notes h4 { margin: 0 0 6px; font: 700 12px/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--leaf); }
+.notes p + p { margin-top: 8px; }
+body.with-notes .stage, body.with-notes .bar { width: min(100%, calc((70vh - 100px) * 16 / 9)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .slide, .slide.active, .myth-inner, .scale i, .opt { transition: none; }
+}
+
+/* ---------- телефон: слайды лентой ---------- */
+@media (max-width: 760px), (max-height: 420px) and (max-width: 900px) {
+  body { overflow: auto; height: auto; display: block; padding-block: 16px; }
+  .bar, .notes { display: none; }
+  .stage { width: 100%; aspect-ratio: auto; border-radius: 0; box-shadow: none; background: none; container-type: normal; overflow: visible; }
+  .slide { position: relative; opacity: 1; visibility: visible; transform: none; padding: 28px 20px 40px; gap: 16px; border-radius: 20px; background: var(--stage); border: 1px solid var(--line); margin-bottom: 16px; }
+  .slide.dark { background: var(--deep); border-color: var(--deep); }
+  .eyebrow { font-size: 11px; }
+  h2 { font-size: 26px; }
+  h3, .face h3, .feat h3, .reason h3 { font-size: 17px; }
+  .lead, .cover .lead { font-size: 16px; }
+  p, .face p, .feat p, .reason p, .col li, .small, .explain, .formula, .recipe-count { font-size: 15px; }
+  .page-no, .cover-url { position: static; font-size: 12px; }
+  .cover h1 { font-size: 40px; }
+  .cover-top svg { width: 64px; height: 64px; }
+  .fact { font-size: 13px; padding: 8px 12px; }
+  .orb { display: none; }
+  .myths, .feature-grid, .feature-list, .three, .quiz, .why, .options { grid-template-columns: 1fr; }
+  .myth { min-height: 190px; }
+  .face { border-radius: 16px; padding: 16px; gap: 8px; }
+  .tag { font-size: 10px; padding: 5px 9px; }
+  .face .hint { font-size: 12px; }
+  .feat, .col, .reason, .bmi, .quiz-card { border-radius: 16px; padding: 16px; gap: 10px; }
+  .feat .ico { width: 32px; height: 32px; font-size: 16px; border-radius: 10px; }
+  .bmi h3 { font-size: 18px; }
+  .bmi label { font-size: 13px; }
+  .bmi output { font-size: 18px; }
+  .bmi-value { font-size: 48px; }
+  .bmi-cat { font-size: 17px; }
+  .scale { height: 10px; }
+  .scale i { width: 18px; height: 18px; border-width: 3px; }
+  .scale-labels { font-size: 11px; }
+  .col .big { font-size: 40px; }
+  .col li { padding-left: 18px; }
+  .col li::before { top: 6px; width: 8px; height: 8px; }
+  .chip { font-size: 12px; padding: 6px 10px; }
+  .table-wrap { overflow-x: auto; }
+  .cmp { font-size: 13px; min-width: 560px; }
+  .cmp th, .cmp td { padding: 9px 10px; }
+  .cmp th { font-size: 12px; }
+  .cmp th.us { font-size: 12px; }
+  .score { font-size: 48px; }
+  .dots span { width: 24px; height: 7px; }
+  .q-num { font-size: 12px; }
+  .q-text { font-size: 19px; }
+  .opt { font-size: 15px; padding: 12px 14px; border-radius: 12px; }
+  .btn { font-size: 14px; padding: 10px 18px; }
+  .why h2 { font-size: 30px; }
+  .reason { grid-template-columns: 40px 1fr; }
+  .reason .num { font-size: 22px; }
+  .myth-inner { position: relative; height: 100%; min-height: 190px; }
+  .tech, .flow, .nums { grid-template-columns: 1fr; }
+  .nums { grid-template-columns: 1fr 1fr; }
+  .flow .arrow { justify-self: center; transform: rotate(90deg); font-size: 20px; }
+  .demo, .node, .nums div { border-radius: 16px; padding: 16px; gap: 10px; }
+  .demo h3, .node b { font-size: 17px; }
+  .node span, .nums span:last-child, .fit span, .scan, .access li { font-size: 15px; }
+  .access li { grid-template-columns: 22px 1fr; gap: 8px; }
+  .access small { font-size: 13px; }
+  .nums .num { font-size: 32px; }
+  .fit .num { font-size: 44px; }
+  .scan { border-radius: 12px; padding: 12px; }
+  .swatch { width: 36px; height: 36px; border-width: 3px; }
+  .swatch[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--leaf); }
+  .week { gap: 6px; }
+  .week i { font-size: 13px; border-width: 2px; }
+  .earned span { font-size: 13px; padding: 6px 10px; }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="apple" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fd36f"/><stop offset="1" stop-color="#2f8a3a"/></linearGradient>
+    <linearGradient id="leafg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#3c9a3f"/><stop offset="1" stop-color="#a6dd6a"/></linearGradient>
+    <symbol id="logo" viewBox="0 0 64 64">
+      <path d="M32 21C27 15.5 14 15.5 10.8 27.5 7.8 40 17 57.5 26 58.3c3 .3 4-1.3 6-1.3s3 1.6 6 1.3C47 57.5 56.2 40 53.2 27.5 50 15.5 37 15.5 32 21Z" fill="url(#apple)"/>
+      <path d="M32 21.5C31.6 15.5 33 10.5 36.5 6.5" fill="none" stroke="#5b3b1c" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M35.5 13.5C39 5.5 48.5 3 55 5.5 52 13.5 43 17.5 35.5 13.5Z" fill="url(#leafg)"/>
+      <ellipse cx="20" cy="33" rx="3.6" ry="7.5" transform="rotate(18 20 33)" fill="#fff" opacity=".35"/>
+      <path d="M25 40.5c2.2 3.6 5 5.4 7 5.4s4.8-1.8 7-5.4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".9"/>
+    </symbol>
+  </defs>
+</svg>
+
+<main class="stage" id="stage" aria-roledescription="презентация" aria-label="Вкус здоровья">
+
+  <!-- 1. Обложка -->
+  <section class="slide dark cover active" data-title="Вкус здоровья" aria-label="Слайд 1: Вкус здоровья">
+    <div class="orb"></div>
+    <div class="cover-top">
+      <svg role="img" aria-label="Логотип: улыбающееся зелёное яблоко"><use href="#logo"/></svg>
+      <p class="eyebrow">Сервис о здоровом питании</p>
+    </div>
+    <h1>Вкус<br><span>здоровья</span></h1>
+    <p class="lead">Считаем калории, собираем рацион, проверяем продукты по штрихкоду и помогаем не бросить. Всё в браузере, бесплатно.</p>
+    <div class="facts">
+      <span class="fact"><b>15</b> инструментов</span>
+      <span class="fact"><b>0 ₽</b> без подписок</span>
+      <span class="fact">Работает в России <b>без VPN</b></span>
+    </div>
+    <p class="cover-url">vkus-zdorovya.github.io</p>
+    <span class="page-no">1 / 9</span>
+  </section>
+
+  <!-- 2. Мифы -->
+  <section class="slide" data-title="Мифы о питании" aria-label="Слайд 2: Мифы о питании">
+    <p class="eyebrow">Подводка</p>
+    <h2>Пять мифов о питании</h2>
+    <p class="small muted">Нажмите на карточку, чтобы увидеть, как на самом деле.</p>
+    <div class="myths">
+      <button class="myth" type="button" aria-pressed="false">
+        <span class="myth-inner">
+          <span class="face front"><span class="tag">Миф</span><h3>Есть после 18:00 нельзя</h3><span class="hint">Как на самом деле →</span></span>
+          <span class="face back"><span class="tag">Правда</span><h3>Важна сумма за день</h3><p>Вес зависит от калорий за сутки, а не от часов. Ужинать лучше за 3–4 часа до сна.</p></span>
+        </span>
+      </button>
+      <button class="myth" type="button" aria-pressed="false">
+        <span class="myth-inner">
+          <span class="face front"><span class="tag">Миф</span><h3>Жиры делают толстым</h3><span class="hint">Как на самом деле →</span></span>
+          <span class="face back"><span class="tag">Правда</span><h3>Жиры нужны</h3><p>Без них не усваиваются витамины A, D, E, K. Важны количество и вид: орехи, рыба, масла.</p></span>
+        </span>
+      </button>
+      <button class="myth" type="button" aria-pressed="false">
+        <span class="myth-inner">
+          <span class="face front"><span class="tag">Миф</span><h3>Углеводы — враг фигуры</h3><span class="hint">Как на самом деле →</span></span>
+          <span class="face back"><span class="tag">Правда</span><h3>Главное — какие</h3><p>Крупы, овощи и фрукты дают энергию и клетчатку. Ограничивать стоит добавленный сахар.</p></span>
+        </span>
+      </button>
+      <button class="myth" type="button" aria-pressed="false">
+        <span class="myth-inner">
+          <span class="face front"><span class="tag">Миф</span><h3>Детокс очищает организм</h3><span class="hint">Как на самом деле →</span></span>
+          <span class="face back"><span class="tag">Правда</span><h3>Это делают печень и почки</h3><p>Доказательств пользы детокс-соков и голодовок нет. Работают вода, сон и обычная еда.</p></span>
+        </span>
+      </button>
+      <button class="myth" type="button" aria-pressed="false">
+        <span class="myth-inner">
+          <span class="face front"><span class="tag">Миф</span><h3>«Фитнес» на упаковке — значит полезно</h3><span class="hint">Как на самом деле →</span></span>
+          <span class="face back"><span class="tag">Правда</span><h3>Читайте состав</h3><p>В «фитнес»-батончиках бывает больше сахара, чем в шоколаде. Это покажет наш сканер.</p></span>
+        </span>
+      </button>
+    </div>
+    <span class="page-no">2 / 9</span>
+  </section>
+
+  <!-- 3. Функции -->
+  <section class="slide" data-title="Основные функции" aria-label="Слайд 3: Основные функции">
+    <p class="eyebrow">Основные функции</p>
+    <h2>Посчитать, собрать, проверить</h2>
+    <div class="feature-grid">
+      <div class="feature-list">
+        <div class="feat"><h3><span class="ico" aria-hidden="true">⚖️</span>Расчёт ИМТ</h3><p>Индекс массы тела по шкале ВОЗ и понятный вывод.</p></div>
+        <div class="feat"><h3><span class="ico" aria-hidden="true">🔥</span>Калькулятор</h3><p>Норма калорий и БЖУ по формуле Миффлина — Сан Жеора, трекер воды.</p></div>
+        <div class="feat"><h3><span class="ico" aria-hidden="true">🍽</span>Рацион</h3><p>Меню на день или неделю подбирается под вашу норму и предпочтения.</p></div>
+        <div class="feat"><h3><span class="ico" aria-hidden="true">🧩</span>Конструктор</h3><p>Свои блюда, график БЖУ по дням, список покупок одной кнопкой.</p></div>
+        <div class="feat"><h3><span class="ico" aria-hidden="true">📷</span>Сканер</h3><p>Штрихкод камерой: состав, «светофор» сахара и соли. Своя база: участники добавляют товары.</p></div>
+        <div class="feat"><h3><span class="ico" aria-hidden="true">🔄</span>Замены</h3><p>26 пар «вредное → полезное» с графиками калорий и сахара.</p></div>
+      </div>
+      <div class="bmi" aria-label="Живой пример: расчёт ИМТ">
+        <p class="eyebrow">Попробуйте прямо сейчас</p>
+        <h3>Ваш индекс массы тела</h3>
+        <div class="bmi-row">
+          <label for="h">Рост, см <output id="h-out">170</output><input id="h" type="range" min="140" max="210" value="170"></label>
+          <label for="w">Вес, кг <output id="w-out">68</output><input id="w" type="range" min="35" max="160" value="68"></label>
+        </div>
+        <div class="scale" aria-hidden="true"><i id="bmi-dot"></i></div>
+        <div class="scale-labels" aria-hidden="true"><span>15</span><span>18,5</span><span>25</span><span>30</span><span>40</span></div>
+        <div class="bmi-result"><span class="bmi-value" id="bmi-value">23,5</span><span class="bmi-cat" id="bmi-cat">Норма</span></div>
+        <p class="formula">ИМТ = вес (кг) ÷ рост² (м). Норма по ВОЗ — 18,5–24,9.</p>
+      </div>
+    </div>
+    <span class="page-no">3 / 9</span>
+  </section>
+
+  <!-- 4. Персонализация -->
+  <section class="slide" data-title="Сайт подстраивается под вас" aria-label="Слайд 4: Сайт подстраивается под вас">
+    <p class="eyebrow">Персонализация</p>
+    <h2>Сайт подстраивается под вас</h2>
+    <div class="three">
+      <div class="demo" aria-label="Живой пример: предпочтения и аллергии">
+        <p class="eyebrow">Попробуйте: что вам не подходит?</p>
+        <div class="chips" role="group" aria-label="Предпочтения в питании">
+          <button class="chip" type="button" data-avoid="lf" aria-pressed="false">🥛 Без лактозы</button>
+          <button class="chip" type="button" data-avoid="gf" aria-pressed="false">🌾 Без глютена</button>
+          <button class="chip" type="button" data-avoid="veg" aria-pressed="false">🥕 Вегетарианство</button>
+          <button class="chip" type="button" data-avoid="nuts" aria-pressed="false">🥜 Аллергия на орехи</button>
+        </div>
+        <div class="fit"><span class="num" id="fit-num">18</span><span>рецептов из 18<br>вам подходят</span></div>
+        <div class="scan" id="scan" aria-live="polite"></div>
+      </div>
+      <div class="col">
+        <h3>Цель и контроль</h3>
+        <ul>
+          <li>Цель по весу: калории в день и безопасный темп</li>
+          <li>Отчёт за неделю с советами</li>
+          <li>Дневник: еда, фото блюд, 16 видов активности</li>
+          <li>Выгрузка дневника в Excel</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3>Личный кабинет</h3>
+        <ul>
+          <li>Данные доступны с любого устройства</li>
+          <li>Тёмная тема, напоминания пить воду</li>
+          <li>Ставится на телефон как приложение</li>
+        </ul>
+        <p class="small muted" style="margin-top:auto">Цвет сайта — нажмите, презентация тоже сменит цвет:</p>
+        <div class="swatches" role="group" aria-label="Цвет сайта">
+          <button class="swatch" type="button" data-accent="green" style="background:#2f6e34" aria-pressed="true" aria-label="Зелёное яблоко"></button>
+          <button class="swatch" type="button" data-accent="ocean" style="background:#1f6f8b" aria-pressed="false" aria-label="Океан"></button>
+          <button class="swatch" type="button" data-accent="berry" style="background:#a03a68" aria-pressed="false" aria-label="Ягодная"></button>
+          <button class="swatch" type="button" data-accent="citrus" style="background:#a85412" aria-pressed="false" aria-label="Цитрус"></button>
+          <button class="swatch" type="button" data-accent="lavender" style="background:#5b4bb0" aria-pressed="false" aria-label="Лаванда"></button>
+        </div>
+      </div>
+    </div>
+    <span class="page-no">4 / 9</span>
+  </section>
+
+  <!-- 5. Сообщество и мотивация -->
+  <section class="slide" data-title="Сообщество и мотивация" aria-label="Слайд 5: Сообщество и мотивация">
+    <p class="eyebrow">Рецепты, форум и мотивация</p>
+    <h2>Вместе проще не бросить</h2>
+    <div class="feature-grid">
+      <div class="feature-list">
+        <div class="feat"><h3><span class="ico" aria-hidden="true">🥗</span>База рецептов</h3><p>18 рецептов с КБЖУ и рецепты участников. Оценки ★ и избранное ♥.</p></div>
+        <div class="feat"><h3><span class="ico" aria-hidden="true">💬</span>Форум</h3><p>Темы по разделам, лайки, закреплённые посты, жалобы на нарушения.</p></div>
+        <div class="feat"><h3><span class="ico" aria-hidden="true">✉️</span>Чаты и беседы</h3><p>До 50 человек, фото, файлы и голосовые. Можно заблокировать собеседника.</p></div>
+        <div class="feat"><h3><span class="ico" aria-hidden="true">🔔</span>Уведомления</h3><p>Ответили в теме, поставили лайк, одобрили ваш рецепт или товар.</p></div>
+        <div class="feat"><h3><span class="ico" aria-hidden="true">🏅</span>Достижения</h3><p>13 значков: за дневник, форум, рецепты и челленджи. Видны в профиле.</p></div>
+        <div class="feat"><h3><span class="ico" aria-hidden="true">📚</span>Статьи</h3><p>6 коротких статей о калориях, сахаре, белке и этикетках, с источниками.</p></div>
+      </div>
+      <div class="demo" aria-label="Живой пример: челлендж">
+        <p class="eyebrow">Попробуйте: челлендж</p>
+        <h3>🍬 7 дней без добавленного сахара</h3>
+        <div class="week" id="week" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <p class="small muted" id="ch-text" aria-live="polite"></p>
+        <div class="demo-actions">
+          <button class="btn" type="button" id="ch-go">✅ Сегодня выполнил</button>
+          <button class="btn ghost" type="button" id="ch-reset">Сначала</button>
+        </div>
+        <p class="small muted">Здесь день проходит по нажатию. На сайте — одна отметка в сутки и таблица лидеров.</p>
+        <div class="earned" aria-label="Достижения">
+          <span id="b-start">🌱 Начало пути</span><span id="b-week">🔥 Неделя подряд</span><span id="b-chal">🎯 Челленджер</span>
+        </div>
+      </div>
+    </div>
+    <span class="page-no">5 / 9</span>
+  </section>
+
+  <!-- 6. Сравнение -->
+  <section class="slide" data-title="Сравнение с аналогами" aria-label="Слайд 6: Сравнение с аналогами">
+    <p class="eyebrow">Сравнение с аналогами</p>
+    <h2>Обычно это три разных сервиса</h2>
+    <div class="table-wrap">
+      <table class="cmp">
+        <tr><th>Что нужно</th><th class="us">Вкус здоровья</th><th>Приложения-счётчики калорий</th><th>Сайты с рецептами</th><th>Форумы и паблики о ЗОЖ</th></tr>
+        <tr><td>Норма калорий и ИМТ</td><td class="us yes">Есть</td><td class="yes">Есть</td><td class="no">Нет</td><td class="no">Нет</td></tr>
+        <tr><td>Сканер штрихкодов</td><td class="us yes">Бесплатно</td><td class="part">Часто в платной версии</td><td class="no">Нет</td><td class="no">Нет</td></tr>
+        <tr><td>Рацион и список покупок</td><td class="us yes">Есть</td><td class="part">Частично</td><td class="part">Частично</td><td class="no">Нет</td></tr>
+        <tr><td>Рецепты с КБЖУ</td><td class="us yes">Есть</td><td class="part">Частично</td><td class="yes">Есть</td><td class="part">Как повезёт</td></tr>
+        <tr><td>Учёт аллергий и предпочтений</td><td class="us yes">Есть</td><td class="part">Частично</td><td class="part">Только фильтры</td><td class="no">Нет</td></tr>
+        <tr><td>Сообщество, чаты, челленджи</td><td class="us yes">Есть</td><td class="part">Редко</td><td class="part">Комментарии</td><td class="part">Без инструментов</td></tr>
+        <tr><td>Без установки и подписки</td><td class="us yes">Да</td><td class="no">Обычно приложение и подписка</td><td class="yes">Да</td><td class="yes">Да</td></tr>
+      </table>
+    </div>
+    <p class="small muted">Сравнение по типичным возможностям сервисов каждого вида; у отдельных сервисов набор может отличаться.</p>
+    <span class="page-no">6 / 9</span>
+  </section>
+
+  <!-- 7. Опрос -->
+  <section class="slide dark" data-title="Проверьте себя" aria-label="Слайд 7: Опрос о питании">
+    <p class="eyebrow">Интерактив</p>
+    <div class="quiz">
+      <div class="quiz-side">
+        <h2>Проверьте себя: 7 вопросов о питании</h2>
+        <div class="dots" id="dots" aria-hidden="true"></div>
+        <div><span class="score" id="score">0</span><span class="muted" style="font-size:1.4cqw"> из 7</span></div>
+        <p class="small muted" id="score-text">Выберите ответ — сразу покажем, верно ли.</p>
+      </div>
+      <div class="quiz-card" aria-live="polite">
+        <span class="q-num" id="q-num">Вопрос 1 из 7</span>
+        <p class="q-text" id="q-text"></p>
+        <div class="options" id="options"></div>
+        <p class="explain" id="explain"></p>
+        <div class="quiz-actions">
+          <button class="btn" type="button" id="q-next" disabled>Дальше</button>
+          <button class="btn ghost" type="button" id="q-restart">Сначала</button>
+        </div>
+      </div>
+    </div>
+    <span class="page-no">7 / 9</span>
+  </section>
+
+  <!-- 8. Как это устроено -->
+  <section class="slide" data-title="Как это устроено" aria-label="Слайд 8: Как это устроено">
+    <p class="eyebrow">Под капотом</p>
+    <h2>Настоящий сайт с базой данных</h2>
+    <div class="tech">
+      <div class="tech-left">
+        <div class="flow">
+          <div class="node"><b>Браузер</b><span>HTML, CSS, JavaScript без фреймворков. Страницы лежат на GitHub Pages.</span></div>
+          <span class="arrow" aria-hidden="true">→</span>
+          <div class="node main"><b>Supabase</b><span>PostgreSQL, вход по коду из письма, хранилище файлов, серверные функции.</span></div>
+          <span class="arrow" aria-hidden="true">→</span>
+          <div class="node"><b>Внешние сервисы</b><span>Open Food Facts — товары, Gmail — письма.</span></div>
+        </div>
+        <div class="nums">
+          <div><span class="num">40</span><span>страниц сайта</span></div>
+          <div><span class="num">28</span><span>таблиц в базе</span></div>
+          <div><span class="num">52</span><span>правила доступа к данным</span></div>
+          <div><span class="num">0 ₽</span><span>хостинг и база</span></div>
+        </div>
+        <p class="small muted">Права проверяет сама база: даже если кто-то скопирует сайт, чужие данные он не получит. Порядок держат админ-панель, жалобы, фильтр слов и проверка фото, рецептов и товаров.</p>
+      </div>
+      <div class="demo" aria-label="Живой пример: кто что видит">
+        <p class="eyebrow">Кто что видит</p>
+        <div class="chips" role="group" aria-label="Роль на сайте">
+          <button class="chip" type="button" data-role="0" aria-pressed="true">Гость</button>
+          <button class="chip" type="button" data-role="1" aria-pressed="false">Участник</button>
+          <button class="chip" type="button" data-role="2" aria-pressed="false">Администратор</button>
+        </div>
+        <ul class="access" id="access" aria-live="polite"></ul>
+      </div>
+    </div>
+    <span class="page-no">8 / 9</span>
+  </section>
+
+  <!-- 9. Почему мы -->
+  <section class="slide" data-title="Почему мы" aria-label="Слайд 9: Почему мы">
+    <p class="eyebrow">Заключение</p>
+    <div class="why">
+      <h2>Почему <span>«Вкус здоровья»</span>?</h2>
+      <div class="reasons">
+        <div class="reason"><span class="num">1</span><div><h3>Всё в одном месте</h3><p>Расчёт, рацион, рецепты, сканер, дневник и сообщество без переходов между сервисами.</p></div></div>
+        <div class="reason"><span class="num">2</span><div><h3>Бесплатно и без рекламы</h3><p>Никаких подписок и платных функций. Работает в России без VPN.</p></div></div>
+        <div class="reason"><span class="num">3</span><div><h3>Подстраивается под человека</h3><p>Учитывает аллергии и тип питания, ведёт к цели в безопасном темпе.</p></div></div>
+        <div class="reason"><span class="num">4</span><div><h3>Помогает не бросить</h3><p>Челленджи, достижения, отчёт за неделю и поддержка сообщества.</p></div></div>
+        <div class="reason"><span class="num">5</span><div><h3>Безопасно и растёт само</h3><p>Личные данные видит только владелец. Участники добавляют товары и рецепты, админы проверяют.</p></div></div>
+      </div>
+    </div>
+    <span class="page-no">9 / 9</span>
+  </section>
+
+</main>
+
+<div class="bar" id="bar">
+  <button class="nav-btn" type="button" id="prev" aria-label="Предыдущий слайд">←</button>
+  <div class="progress" aria-hidden="true"><i id="progress"></i></div>
+  <span class="counter" id="counter">1 / 9</span>
+  <button class="nav-btn" type="button" id="next" aria-label="Следующий слайд">→</button>
+  <button class="tool-btn" type="button" id="notes-btn" aria-pressed="false">Текст выступления</button>
+  <button class="tool-btn" type="button" id="fs-btn">На весь экран</button>
+</div>
+<aside class="notes" id="notes" hidden></aside>
+
+<script>
+(function () {
+  /* ---------- текст выступления ---------- */
+  const NOTES = [
+    ['Здравствуйте! Мы представляем «Вкус здоровья» — бесплатный сайт о правильном питании. Мы собрали в одном месте всё, что обычно приходится искать по разным приложениям: калькулятор калорий и ИМТ, конструктор рациона, рецепты с подсчитанным КБЖУ, сканер продуктов по штрихкоду, дневник питания и сообщество единомышленников.',
+     'Сайт работает прямо в браузере, его можно установить на телефон как приложение, и он открывается в России без VPN. Это не макет: за ним стоит настоящая база данных, регистрация с подтверждением почты и админ-панель. О том, как он устроен, расскажем ближе к концу.'],
+    ['Прежде чем рассказывать о сайте, давайте разберём, почему он нужен. Вокруг питания много мифов: «не есть после шести», «жиры делают толстым», «углеводы — враг фигуры», «детокс очищает организм», «если на упаковке написано „фитнес“, значит полезно». Из-за них люди садятся на жёсткие диеты, срываются и разочаровываются.',
+     'На деле всё проще: важен баланс калорий за день, жиры и углеводы нужны организму, а состав продукта нужно читать, а не верить надписи на упаковке. Наш сайт как раз и помогает принимать такие решения на основе цифр, а не мифов. Нажмите на карточки, чтобы увидеть правду.'],
+    ['Основа сайта — инструменты расчёта. Калькулятор определяет индекс массы тела по шкале ВОЗ и дневную норму калорий по формуле Миффлина — Сан Жеора, раскладывает её на белки, жиры и углеводы и считает норму воды. Справа живой пример: двигайте рост и вес, и ИМТ пересчитается сразу.',
+     'Дальше в дело вступает рацион: сайт сам подбирает меню на день или неделю под вашу норму, а в конструкторе его можно поправить и сразу получить список покупок. Сканер читает штрихкод камерой телефона и показывает состав и «светофор» сахара, соли и жиров. Если товара нет в открытой базе, участник может добавить его сам: вписать данные с упаковки и приложить два фото, а администратор проверит. Так у сайта растёт собственная база российских товаров.'],
+    ['Мы хотели, чтобы сайт был личным помощником, а не справочником. В кабинете человек отмечает, что ему не подходит: лактоза, глютен, мясо, орехи. После этого сайт подстраивается сам: рецепты скрывают неподходящее, автоподбор рациона берёт только подходящие блюда, а сканер пишет «не подходит вам». Попробуйте на слайде: отметьте ограничение, и число подходящих рецептов изменится. Это те же правила и те же 18 рецептов, что на сайте.',
+     'Второе — цель. Человек указывает желаемый вес и дату, а сайт считает, сколько калорий в день нужно, и следит за безопасностью: не даёт поставить слишком быстрый темп и вес ниже нормы по ВОЗ. Раз в неделю кабинет показывает отчёт: сколько дней уложился в норму, как менялся вес и чего не хватало. И мелочь, которая нравится пользователям: цвет сайта можно выбрать из пяти тем — нажмите на кружок, презентация тоже перекрасится.'],
+    ['Питаться правильно в одиночку трудно, поэтому вторая половина сайта — про людей. В каталоге 18 наших рецептов и рецепты участников: каждый можно оценить и добавить в избранное. На форуме есть темы, лайки и закреплённые посты, а в личных сообщениях — беседы до 50 человек с фото, файлами и голосовыми. О новых ответах и лайках сообщает колокольчик.',
+     'Чтобы человек не бросил через неделю, мы добавили мотивацию. Челленджи — это маленькие ежедневные задачи вроде «7 дней без сахара» с отметкой раз в сутки и таблицей лидеров. За активность выдаются достижения, их 13, и они видны в профиле. Справа можно пройти челлендж прямо на слайде и посмотреть, как открываются значки. А в разделе статей мы коротко и со ссылками на источники объясняем основы питания.'],
+    ['Мы сравнили сайт с тремя видами сервисов, которыми люди пользуются сейчас. Приложения-счётчики калорий хорошо считают, но их нужно устанавливать, а сканер штрихкодов и расширенные функции часто доступны только по подписке. На сайтах с рецептами нет расчёта нормы и рациона, а в пабликах и на форумах о ЗОЖ есть общение, но нет инструментов.',
+     'Получается, что для полной картины человеку нужно три-четыре разных сервиса, и ни один из них не учитывает его аллергии сразу везде. «Вкус здоровья» закрывает эти задачи в одном месте, бесплатно и без установки. Сравнение сделано по типам сервисов, а не по конкретным приложениям: у отдельных из них набор функций может отличаться.'],
+    ['А теперь небольшой интерактив. Ответьте на семь вопросов о правильном питании — после каждого ответа появится пояснение. Все вопросы основаны на рекомендациях Всемирной организации здравоохранения.',
+     'Если хотите, можно отвечать всем залом: я зачитываю вопрос, вы голосуете, а потом смотрим правильный ответ.'],
+    ['Теперь о том, как сайт устроен. Страницы написаны на чистых HTML, CSS и JavaScript без фреймворков и лежат на GitHub Pages. Серверная часть — Supabase: это база данных PostgreSQL, регистрация с кодом из письма, хранилище файлов и серверные функции. Сейчас в проекте 40 страниц, 28 таблиц и 52 правила доступа, а хостинг и база не стоят нам ни рубля.',
+     'Главное здесь — безопасность. Права проверяет не сайт, а сама база: для каждой таблицы записано, кто что может читать и менять. На слайде можно переключить роль и увидеть разницу. Дневник, вес и аллергии видит только владелец — даже администратор их не видит. Личную переписку читают только участники беседы. Администратор видит почты и очередь проверки: фото, рецепты, товары и жалобы.'],
+    ['Итак, почему именно мы. Во-первых, всё в одном месте: расчёт, рацион, рецепты, сканер, дневник и общение. Во-вторых, это бесплатно, без рекламы и работает в России без VPN. В-третьих, сайт подстраивается под человека: учитывает аллергии и тип питания и ведёт к цели в безопасном темпе.',
+     'В-четвёртых, он помогает не бросить: челленджи, достижения и отчёт за неделю дают повод возвращаться. И в-пятых, сайт безопасен и растёт сам: личные данные видит только владелец, а участники пополняют базу товаров и рецептов под присмотром администраторов.'],
+  ];
+
+  const slides = [...document.querySelectorAll('.slide')];
+  slides.forEach((slide, i) => {
+    slide.setAttribute('aria-label', `Слайд ${i + 1}: ${slide.dataset.title}`);
+    const no = slide.querySelector('.page-no');
+    if (no) no.textContent = `${i + 1} / ${slides.length}`;
+  });
+  const $ = (id) => document.getElementById(id);
+  let index = 0;
+
+  function show(i, fromHash) {
+    index = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, k) => {
+      s.classList.toggle('active', k === index);
+      s.setAttribute('aria-hidden', String(k !== index));
+    });
+    $('counter').textContent = `${index + 1} / ${slides.length}`;
+    $('progress').style.width = `${((index + 1) / slides.length) * 100}%`;
+    $('prev').disabled = index === 0;
+    $('next').disabled = index === slides.length - 1;
+    $('notes').innerHTML = `<h4>Слайд ${index + 1}. ${slides[index].dataset.title}</h4>` + NOTES[index].map((t) => `<p>${t}</p>`).join('');
+    if (!fromHash) {
+      try { history.replaceState(null, '', `#slide-${index + 1}`); } catch (e) { /* адрес не меняем */ }
+    }
+  }
+
+  const fromHash = () => {
+    const m = /^#slide-(\d+)$/.exec(location.hash);
+    return m ? Number(m[1]) - 1 : 0;
+  };
+
+  $('prev').addEventListener('click', () => show(index - 1));
+  $('next').addEventListener('click', () => show(index + 1));
+  window.addEventListener('hashchange', () => show(fromHash(), true));
+  document.addEventListener('keydown', (e) => {
+    if (e.target.matches('input, textarea')) return;
+    if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); show(index + 1); }
+    if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); show(index - 1); }
+    if (e.key === 'Home') show(0);
+    if (e.key === 'End') show(slides.length - 1);
+    if (e.key === 'n' || e.key === 'т') toggleNotes();
+  });
+
+  /* свайп по сцене */
+  let touchX = null;
+  $('stage').addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+  $('stage').addEventListener('touchend', (e) => {
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 60 && innerWidth > 760) show(index + (dx < 0 ? 1 : -1));
+    touchX = null;
+  });
+
+  function toggleNotes() {
+    const open = $('notes').hidden;
+    $('notes').hidden = !open;
+    document.body.classList.toggle('with-notes', open);
+    $('notes-btn').setAttribute('aria-pressed', String(open));
+  }
+  $('notes-btn').addEventListener('click', toggleNotes);
+
+  $('fs-btn').addEventListener('click', async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await document.documentElement.requestFullscreen();
+    } catch (e) {
+      $('fs-btn').textContent = 'Недоступно здесь';
+      setTimeout(() => { $('fs-btn').textContent = 'На весь экран'; }, 2000);
+    }
+  });
+  document.addEventListener('fullscreenchange', () => {
+    $('fs-btn').textContent = document.fullscreenElement ? 'Выйти из полноэкранного' : 'На весь экран';
+  });
+
+  /* ---------- 2. мифы ---------- */
+  document.querySelectorAll('.myth').forEach((card) => card.addEventListener('click', () => {
+    const open = card.classList.toggle('open');
+    card.setAttribute('aria-pressed', String(open));
+  }));
+
+  /* ---------- 3. ИМТ ---------- */
+  function bmi() {
+    const h = Number($('h').value);
+    const w = Number($('w').value);
+    $('h-out').textContent = h;
+    $('w-out').textContent = w;
+    const v = w / ((h / 100) ** 2);
+    $('bmi-value').textContent = v.toFixed(1).replace('.', ',');
+    const cat = v < 18.5 ? 'Недостаток веса' : v < 25 ? 'Норма' : v < 30 ? 'Избыточный вес' : 'Ожирение';
+    $('bmi-cat').textContent = cat;
+    // шкала 15–40 с теми же отметками, что и подписи
+    const pos = Math.max(0, Math.min(1, (v - 15) / 25));
+    $('bmi-dot').style.left = `${pos * 100}%`;
+  }
+  $('h').addEventListener('input', bmi);
+  $('w').addEventListener('input', bmi);
+  bmi();
+
+  /* ---------- 4. предпочтения: те же правила и те же 18 рецептов, что на сайте ---------- */
+  // что из отмеченного содержит каждый рецепт каталога
+  const RECIPE_CONFLICTS = [['gf', 'nuts'], ['lf'], ['lf'], ['lf', 'gf'], ['gf'], ['veg'], ['veg'], ['gf'], ['lf', 'gf', 'veg'], ['gf', 'veg'],
+    ['veg'], ['veg'], [], ['veg'], ['lf', 'nuts'], [], ['lf'], ['nuts']];
+  const PASTE = { lf: 'молоко', nuts: 'орехи' }; // пример товара для сканера: шоколадно-ореховая паста
+  const avoid = new Set();
+  function renderPrefs() {
+    $('fit-num').textContent = RECIPE_CONFLICTS.filter((c) => !c.some((k) => avoid.has(k))).length;
+    const hits = [...avoid].filter((k) => PASTE[k]).map((k) => PASTE[k]);
+    $('scan').classList.toggle('bad', hits.length > 0);
+    $('scan').innerHTML = hits.length
+      ? `<b>🚫 Сканер: не подходит вам</b>Шоколадно-ореховая паста содержит ${hits.join(' и ')}.`
+      : avoid.size ? '<b>✓ Сканер: подходит</b>В шоколадно-ореховой пасте нет того, что вы исключили.'
+        : '<b>📷 Сканер</b>Отметьте ограничение, и сканер проверит на него шоколадно-ореховую пасту.';
+  }
+  document.querySelectorAll('[data-avoid]').forEach((chip) => chip.addEventListener('click', () => {
+    const k = chip.dataset.avoid;
+    if (avoid.has(k)) avoid.delete(k); else avoid.add(k);
+    chip.setAttribute('aria-pressed', String(avoid.has(k)));
+    renderPrefs();
+  }));
+  renderPrefs();
+
+  /* цвет сайта: меняет и цвет презентации */
+  document.querySelectorAll('.swatch').forEach((btn) => btn.addEventListener('click', () => {
+    if (btn.dataset.accent === 'green') delete document.body.dataset.accent; else document.body.dataset.accent = btn.dataset.accent;
+    document.querySelectorAll('.swatch').forEach((x) => x.setAttribute('aria-pressed', String(x === btn)));
+  }));
+
+  /* ---------- 5. челлендж ---------- */
+  let chDay = 0;
+  function renderChallenge() {
+    document.querySelectorAll('#week i').forEach((el, i) => {
+      el.classList.toggle('on', i < chDay);
+      el.textContent = i < chDay ? '✓' : i + 1;
+    });
+    $('ch-text').textContent = chDay >= 7 ? '🏆 Челлендж пройден! Достижения получены.' : chDay ? `Выполнено ${chDay} из 7` : 'Нажмите кнопку — и день засчитан.';
+    $('ch-go').disabled = chDay >= 7;
+    $('b-start').classList.toggle('on', chDay >= 1);
+    $('b-week').classList.toggle('on', chDay >= 7);
+    $('b-chal').classList.toggle('on', chDay >= 7);
+  }
+  $('ch-go').addEventListener('click', () => { chDay = Math.min(7, chDay + 1); renderChallenge(); });
+  $('ch-reset').addEventListener('click', () => { chDay = 0; renderChallenge(); });
+  renderChallenge();
+
+  /* ---------- как устроено: кто что видит (гость, участник, администратор) ---------- */
+  const ACCESS = [
+    ['Форум, рецепты, статьи, чужие профили', [1, 1, 1]],
+    ['Калькулятор, рацион, сканер', [1, 1, 1]],
+    ['Свой дневник, вес, цель и аллергии', ['только в своём браузере', 'с любого устройства', 'с любого устройства']],
+    ['Чужой дневник, вес и аллергии', [0, 0, 0]],
+    ['Писать на форуме и в чатах, челленджи', [0, 1, 1]],
+    ['Чужая личная переписка', [0, 0, [0, 'кроме сообщения, на которое пожаловались']]],
+    ['Почты пользователей, очередь проверки, жалобы', [0, 0, 1]],
+  ];
+  function renderAccess(role) {
+    $('access').innerHTML = ACCESS.map(([text, by]) => {
+      const raw = by[role];
+      const v = Array.isArray(raw) ? raw[0] : raw;
+      const note = Array.isArray(raw) ? raw[1] : typeof raw === 'string' ? raw : '';
+      return `<li class="${v ? '' : 'no'}"><span aria-hidden="true">${v ? '✅' : '🚫'}</span><span>${text}${note ? `<small>${note}</small>` : ''}<span class="sr">${v ? ' — доступно' : ' — недоступно'}</span></span></li>`;
+    }).join('');
+  }
+  document.querySelectorAll('[data-role]').forEach((chip) => chip.addEventListener('click', () => {
+    document.querySelectorAll('[data-role]').forEach((x) => x.setAttribute('aria-pressed', String(x === chip)));
+    renderAccess(Number(chip.dataset.role));
+  }));
+  renderAccess(0);
+
+  /* ---------- 7. опрос ---------- */
+  const QUIZ = [
+    ['Сколько овощей и фруктов в день советует есть ВОЗ?', ['100 г', '200 г', 'Не меньше 400 г', '1,5 кг'], 2,
+      'ВОЗ рекомендует <b>не меньше 400 г</b> овощей и фруктов в день — это около пяти порций.'],
+    ['Какой индекс массы тела считается нормальным?', ['16–18,4', '18,5–24,9', '25–29,9', '30 и выше'], 1,
+      'По шкале ВОЗ норма — <b>18,5–24,9</b>. Именно её показывает наш калькулятор.'],
+    ['Сколько соли в день — разумный максимум по ВОЗ?', ['Меньше 5 г', '10 г', '15 г', '20 г'], 0,
+      '<b>Меньше 5 г</b> — примерно чайная ложка. Учитывайте и соль в готовых продуктах.'],
+    ['Сколько калорий в 1 грамме жира?', ['4 ккал', '7 ккал', '9 ккал', '12 ккал'], 2,
+      'В грамме жира <b>9 ккал</b>, в грамме белков и углеводов — по 4. По этой формуле наш сканер проверяет КБЖУ новых товаров.'],
+    ['Какую долю калорий за день, по ВОЗ, может давать добавленный сахар?', ['Меньше 10 %', 'До 25 %', 'До 40 %', 'Сколько угодно'], 0,
+      '<b>Меньше 10 %</b>, а лучше меньше 5 %. При норме 2000 ккал это до 50 г сахара, вместе с напитками и соусами.'],
+    ['Какой из продуктов — цельнозерновой?', ['Белый рис', 'Гречка', 'Кукурузные хлопья', 'Багет'], 1,
+      '<b>Гречка</b> — цельное зерно: в ней больше клетчатки, она дольше даёт сытость.'],
+    ['Сколько белка в день нужно взрослому на 1 кг веса?', ['0,2 г', 'Около 0,8 г', '3 г', '5 г'], 1,
+      'Базовая норма — <b>около 0,8 г на 1 кг веса</b>. Спортсменам нужно больше, это учитывает расчёт БЖУ на сайте.'],
+  ];
+  let q = 0;
+  let score = 0;
+  const results = [];
+
+  function renderDots() {
+    $('dots').innerHTML = QUIZ.map((_, i) => `<span class="${results[i] === true ? 'ok' : results[i] === false ? 'bad' : i === q ? 'now' : ''}"></span>`).join('');
+  }
+  function renderQuestion() {
+    if (q >= QUIZ.length) return finish();
+    const [text, opts] = QUIZ[q];
+    $('q-num').textContent = `Вопрос ${q + 1} из ${QUIZ.length}`;
+    $('q-text').textContent = text;
+    $('options').innerHTML = opts.map((o, i) => `<button class="opt" type="button" data-i="${i}">${o}</button>`).join('');
+    $('explain').innerHTML = '';
+    $('q-next').disabled = true;
+    $('q-next').textContent = q === QUIZ.length - 1 ? 'Итог' : 'Дальше';
+    renderDots();
+  }
+  function finish() {
+    $('q-num').textContent = 'Готово';
+    $('q-text').textContent = score >= 6 ? 'Отлично! Вы разбираетесь в питании.' : score >= 4 ? 'Хороший результат!' : 'Есть куда расти — сайт поможет.';
+    $('options').innerHTML = '';
+    $('explain').innerHTML = `Правильных ответов: <b>${score} из ${QUIZ.length}</b>. Все ответы основаны на рекомендациях ВОЗ.`;
+    $('q-next').disabled = true;
+    $('score-text').textContent = 'Нажмите «Сначала», чтобы пройти ещё раз.';
+    renderDots();
+  }
+  $('options').addEventListener('click', (e) => {
+    const btn = e.target.closest('.opt');
+    if (!btn || btn.disabled) return;
+    const [, , right, why] = QUIZ[q];
+    const pick = Number(btn.dataset.i);
+    const ok = pick === right;
+    results[q] = ok;
+    if (ok) score += 1;
+    $('options').querySelectorAll('.opt').forEach((b, i) => {
+      b.disabled = true;
+      if (i === right) b.classList.add('right');
+      else if (i === pick) b.classList.add('wrong');
+    });
+    $('explain').innerHTML = (ok ? 'Верно! ' : 'Не совсем. ') + why;
+    $('score').textContent = score;
+    $('q-next').disabled = false;
+    renderDots();
+  });
+  $('q-next').addEventListener('click', () => { q += 1; renderQuestion(); });
+  $('q-restart').addEventListener('click', () => {
+    q = 0; score = 0; results.length = 0;
+    $('score').textContent = '0';
+    $('score-text').textContent = 'Выберите ответ — сразу покажем, верно ли.';
+    renderQuestion();
+  });
+  renderQuestion();
+
+  show(fromHash(), true);
+})();
+</script>
+</body></html>

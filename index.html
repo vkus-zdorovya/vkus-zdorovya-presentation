@@ -198,6 +198,20 @@ p { margin: 0; }
 .reason h3 { font-size: 1.35cqw; }
 .reason p { font-size: 1.08cqw; color: var(--muted); line-height: 1.35; margin-top: .2cqw; }
 
+/* ---------- 10. сайт и соцсети ---------- */
+.contacts { align-items: center; justify-content: center; text-align: center; gap: 1.8cqw; }
+.contacts h2 { font-size: 4.3cqw; }
+.contact-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.8cqw; width: min(100%, 76cqw); margin-top: .6cqw; }
+.contact-link {
+  display: flex; flex-direction: column; align-items: center; gap: 1.2cqw;
+  padding: 1.7cqw; border: 1px solid rgba(233, 244, 227, .28); border-radius: 1.6cqw;
+  background: rgba(233, 244, 227, .07); color: inherit; text-decoration: none;
+}
+.contact-link:hover { border-color: var(--lime); }
+.contact-qr { display: block; width: 18cqw; max-width: 100%; height: auto; border-radius: .8cqw; image-rendering: pixelated; }
+.contact-label { font: 700 1.5cqw/1.25 var(--font-display); color: var(--lime); }
+.contact-link:hover .contact-label { text-decoration: underline; text-underline-offset: .2em; }
+
 /* ---------- живые примеры на тёмной карточке (предпочтения, челлендж, роли) ---------- */
 .demo { background: var(--deep); color: var(--deep-ink); border-radius: 1.6cqw; padding: 1.8cqw; display: flex; flex-direction: column; gap: 1cqw; min-height: 0; }
 .demo .eyebrow { color: var(--lime); }
@@ -223,19 +237,15 @@ p { margin: 0; }
 .earned span { font-size: 1.02cqw; font-weight: 700; padding: .6cqw 1cqw; border-radius: 999px; border: 1px solid rgba(233, 244, 227, .3); opacity: .4; filter: grayscale(1); transition: opacity .4s, filter .4s, background .4s; }
 .earned span.on { opacity: 1; filter: none; background: rgba(233, 244, 227, .14); }
 
-/* ---------- как устроено ---------- */
-.tech { display: grid; grid-template-columns: 1.4fr 1fr; gap: 2.2cqw; flex: 1; min-height: 0; }
-.tech-left { display: flex; flex-direction: column; gap: 1.3cqw; min-width: 0; }
+/* ---------- 8. доступ и роли ---------- */
+.tech { display: grid; grid-template-columns: 1.4fr 1fr; align-items: center; gap: 2.2cqw; flex: 1; min-height: 0; }
+.tech-left { display: flex; flex-direction: column; gap: 1.8cqw; min-width: 0; }
 .flow { display: grid; grid-template-columns: 1fr auto 1.15fr auto 1fr; gap: .8cqw; align-items: stretch; }
 .node { background: var(--card); border: 1px solid var(--line); border-radius: 1.2cqw; padding: 1.2cqw; display: flex; flex-direction: column; gap: .5cqw; min-width: 0; }
 .node.main { background: var(--fill); color: #f3faee; border-color: var(--fill); }
 .node b { font-family: var(--font-display); font-size: 1.12cqw; }
 .node span { font-size: 1cqw; line-height: 1.38; }
 .flow .arrow { align-self: center; font-size: 1.6cqw; color: var(--leaf); }
-.nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1cqw; }
-.nums div { background: var(--card); border: 1px solid var(--line); border-radius: 1.2cqw; padding: 1.1cqw 1.2cqw; display: flex; flex-direction: column; gap: .4cqw; }
-.nums .num { font-size: 2.6cqw; line-height: 1; color: var(--leaf); font-variant-numeric: tabular-nums; }
-.nums span:last-child { font-size: 1cqw; color: var(--muted); line-height: 1.3; }
 .access { list-style: none; margin: 0; padding: 0; display: grid; gap: .6cqw; }
 .access li { display: grid; grid-template-columns: 1.8cqw 1fr; gap: .7cqw; font-size: 1.1cqw; line-height: 1.35; align-items: start; }
 .access li.no { color: var(--deep-muted); }
@@ -324,16 +334,23 @@ body.with-notes .stage, body.with-notes .bar { width: min(100%, calc((70vh - 100
   .why h2 { font-size: 30px; }
   .reason { grid-template-columns: 40px 1fr; }
   .reason .num { font-size: 22px; }
+  .contacts { gap: 16px; }
+  .contacts h2 { font-size: 28px; }
+  .contacts .page-no { align-self: flex-end; }
+  .contact-grid { grid-template-columns: 1fr; gap: 10px; width: min(100%, 420px); }
+  .contact-link { flex-direction: row; gap: 16px; padding: 12px; border-radius: 16px; text-align: left; }
+  .contact-qr { flex-shrink: 0; width: clamp(96px, 28vw, 136px); border-radius: 6px; }
+  .contact-label { font-size: 15px; }
   .myth-inner { position: relative; height: 100%; min-height: 190px; }
-  .tech, .flow, .nums { grid-template-columns: 1fr; }
-  .nums { grid-template-columns: 1fr 1fr; }
+  .tech, .flow { grid-template-columns: 1fr; }
+  .tech, .tech-left { gap: 16px; }
+  .flow { gap: 6px; }
   .flow .arrow { justify-self: center; transform: rotate(90deg); font-size: 20px; }
-  .demo, .node, .nums div { border-radius: 16px; padding: 16px; gap: 10px; }
+  .demo, .node { border-radius: 16px; padding: 16px; gap: 10px; }
   .demo h3, .node b { font-size: 17px; }
-  .node span, .nums span:last-child, .fit span, .scan, .access li { font-size: 15px; }
+  .node span, .fit span, .scan, .access li { font-size: 15px; }
   .access li { grid-template-columns: 22px 1fr; gap: 8px; }
   .access small { font-size: 13px; }
-  .nums .num { font-size: 32px; }
   .fit .num { font-size: 44px; }
   .scan { border-radius: 12px; padding: 12px; }
   .swatch { width: 36px; height: 36px; border-width: 3px; }
@@ -377,7 +394,7 @@ body.with-notes .stage, body.with-notes .bar { width: min(100%, calc((70vh - 100
       <span class="fact">Работает в России <b>без VPN</b></span>
     </div>
     <p class="cover-url">vkus-zdorovya.github.io</p>
-    <span class="page-no">1 / 9</span>
+    <span class="page-no">1 / 10</span>
   </section>
 
   <!-- 2. Мифы -->
@@ -417,7 +434,7 @@ body.with-notes .stage, body.with-notes .bar { width: min(100%, calc((70vh - 100
         </span>
       </button>
     </div>
-    <span class="page-no">2 / 9</span>
+    <span class="page-no">2 / 10</span>
   </section>
 
   <!-- 3. Функции -->
@@ -446,7 +463,7 @@ body.with-notes .stage, body.with-notes .bar { width: min(100%, calc((70vh - 100
         <p class="formula">ИМТ = вес (кг) ÷ рост² (м). Норма по ВОЗ — 18,5–24,9.</p>
       </div>
     </div>
-    <span class="page-no">3 / 9</span>
+    <span class="page-no">3 / 10</span>
   </section>
 
   <!-- 4. Персонализация -->
@@ -491,7 +508,7 @@ body.with-notes .stage, body.with-notes .bar { width: min(100%, calc((70vh - 100
         </div>
       </div>
     </div>
-    <span class="page-no">4 / 9</span>
+    <span class="page-no">4 / 10</span>
   </section>
 
   <!-- 5. Сообщество и мотивация -->
@@ -522,7 +539,7 @@ body.with-notes .stage, body.with-notes .bar { width: min(100%, calc((70vh - 100
         </div>
       </div>
     </div>
-    <span class="page-no">5 / 9</span>
+    <span class="page-no">5 / 10</span>
   </section>
 
   <!-- 6. Сравнение -->
@@ -542,7 +559,7 @@ body.with-notes .stage, body.with-notes .bar { width: min(100%, calc((70vh - 100
       </table>
     </div>
     <p class="small muted">Сравнение по типичным возможностям сервисов каждого вида; у отдельных сервисов набор может отличаться.</p>
-    <span class="page-no">6 / 9</span>
+    <span class="page-no">6 / 10</span>
   </section>
 
   <!-- 7. Опрос -->
@@ -566,32 +583,26 @@ body.with-notes .stage, body.with-notes .bar { width: min(100%, calc((70vh - 100
         </div>
       </div>
     </div>
-    <span class="page-no">7 / 9</span>
+    <span class="page-no">7 / 10</span>
   </section>
 
-  <!-- 8. Как это устроено -->
-  <section class="slide" data-title="Как это устроено" aria-label="Слайд 8: Как это устроено">
-    <p class="eyebrow">Под капотом</p>
-    <h2>Настоящий сайт с базой данных</h2>
+  <!-- 8. Как пользоваться сайтом -->
+  <section class="slide" data-title="Как пользоваться сайтом" aria-label="Слайд 8: Как пользоваться сайтом">
+    <p class="eyebrow">Доступ и роли</p>
+    <h2>Как пользоваться сайтом</h2>
     <div class="tech">
       <div class="tech-left">
         <div class="flow">
-          <div class="node"><b>Браузер</b><span>HTML, CSS, JavaScript без фреймворков. Страницы лежат на GitHub Pages.</span></div>
+          <div class="node"><b>Откройте сайт</b><span>Рецепты, статьи и форум доступны гостям.</span></div>
           <span class="arrow" aria-hidden="true">→</span>
-          <div class="node main"><b>Supabase</b><span>PostgreSQL, вход по коду из письма, хранилище файлов, серверные функции.</span></div>
+          <div class="node main"><b>Попробуйте инструменты</b><span>Рассчитайте норму калорий, соберите рацион или проверьте продукт.</span></div>
           <span class="arrow" aria-hidden="true">→</span>
-          <div class="node"><b>Внешние сервисы</b><span>Open Food Facts — товары, Gmail — письма.</span></div>
+          <div class="node"><b>Войдите в аккаунт</b><span>Общайтесь, участвуйте в челленджах и ведите дневник на разных устройствах.</span></div>
         </div>
-        <div class="nums">
-          <div><span class="num">40</span><span>страниц сайта</span></div>
-          <div><span class="num">28</span><span>таблиц в базе</span></div>
-          <div><span class="num">52</span><span>правила доступа к данным</span></div>
-          <div><span class="num">0 ₽</span><span>хостинг и база</span></div>
-        </div>
-        <p class="small muted">Права проверяет сама база: даже если кто-то скопирует сайт, чужие данные он не получит. Порядок держат админ-панель, жалобы, фильтр слов и проверка фото, рецептов и товаров.</p>
+        <p class="small muted">Участники могут добавлять рецепты и товары. Команда проекта проверяет эти материалы и разбирает жалобы.</p>
       </div>
-      <div class="demo" aria-label="Живой пример: кто что видит">
-        <p class="eyebrow">Кто что видит</p>
+      <div class="demo" aria-label="Живой пример: возможности разных ролей">
+        <p class="eyebrow">Что доступно каждой роли</p>
         <div class="chips" role="group" aria-label="Роль на сайте">
           <button class="chip" type="button" data-role="0" aria-pressed="true">Гость</button>
           <button class="chip" type="button" data-role="1" aria-pressed="false">Участник</button>
@@ -600,7 +611,7 @@ body.with-notes .stage, body.with-notes .bar { width: min(100%, calc((70vh - 100
         <ul class="access" id="access" aria-live="polite"></ul>
       </div>
     </div>
-    <span class="page-no">8 / 9</span>
+    <span class="page-no">8 / 10</span>
   </section>
 
   <!-- 9. Почему мы -->
@@ -616,15 +627,35 @@ body.with-notes .stage, body.with-notes .bar { width: min(100%, calc((70vh - 100
         <div class="reason"><span class="num">5</span><div><h3>Безопасно и растёт само</h3><p>Личные данные видит только владелец. Участники добавляют товары и рецепты, админы проверяют.</p></div></div>
       </div>
     </div>
-    <span class="page-no">9 / 9</span>
+    <span class="page-no">9 / 10</span>
   </section>
 
+  <!-- 10. Сайт и соцсети -->
+  <section class="slide dark contacts" data-title="Сайт и соцсети" aria-label="Слайд 10: Сайт и соцсети">
+    <h2>Сайт и соцсети</h2>
+    <p class="lead muted">Наведите камеру на QR-код или нажмите на карточку.</p>
+    <div class="contact-grid">
+      <a class="contact-link" href="https://vkus-zdorovya.github.io" target="_blank" rel="noopener">
+        <img class="contact-qr" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUgAAAFIAQAAAAAab1qeAAACHElEQVR4nO2a0a7jMAhEz6z6/788+wDY7sNKvZFya7JOpLSxRzIgbAaIzIfXn0+BB3mQB3mQ/wXyBaD4bwSWBVh4nfm2nF2QLyDshZBlwqTKOJUzN63+PGTYE4HBGg4p0qJKm7bRaCOkKPYky5J+dfUHIo3j5DQG/G/kHas/AZn73flUWhJZWF5s2kWjHeyZG1vGmvcyc9Pqz0O+YPHBDPAxZnnd8V002sCeJOdk/MzYrnrrotEO9gSoKJTbPE0LRZy6aLQBUha2oBiS7eSjUKMbyNkAOf1T1kg5kcNFhY9/XkLKsovSV9oJpI23kXNzZPHPSisdfqoRnWLwptUfiqydHjc4S0v2ktJvIGcDpPz2mMPB6OME0KnXfXqpqpxWppvDsCtnumn15yGr/qkKO5EjxflJlfCOf356Rb4ZHN5LzTPKy866yPflbIaM6pysSj2D0WvG+D3k7IGM8K7ROwIJQfQ90qQbyNkAWaF9nJ8jII1IdfodP0fKoNjiYVnJisTdJ3+/kB9lo0MjvYyx2VFqo9EO+x0Gf9cbA4VBQLtotIE9xwtkGSQoaBymOvn7D/f7qHrOiJTxSbPN2UWjDew5vg9JEjqJp4PXf1/OZsj8diF8cs5Kwqf+eRmpEeiN86Fzfl5FVoqZXbnqzB3/vMA/ISsiqq6mI+msDL6LRhvwpfmVp1weueShO8jZBfnGP3999YM8yIM8yL7Iv+X37pjy99OjAAAAAElFTkSuQmCC" width="328" height="328" alt="">
+        <span class="contact-label">Сайт проекта</span>
+      </a>
+      <a class="contact-link" href="https://vk.ru/vkuszdoroviaoffc" target="_blank" rel="noopener">
+        <img class="contact-qr" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUgAAAFIAQAAAAAab1qeAAACFElEQVR4nO2aUY+EMAiEZy7+/7889wCD+qaXGKnHJrur6ZeUEgp0lMLFz89VcMghhxzyX5AbADCuRYEABIoQCHnkodm/R24Awl/hPjF8KILaRx6a/Xtk+BNMz4kgKkyPI8usqBkpCJQA8oXZlye34w3leKR8/+jsnyUlp1CIIAGC0D7SxM72ZMSnt7YyIrOuZyJ9bvbvkRvgglNF3QX+MPLQ7N8juTdEbo6UJZ1CZIC4WmVFDeIzm/f4Cg5OZks//dJf4lOx1SOFUpk8RTt0lRV1IAVFYUe29ALBcCRP5Lt29ierxfSJKCK04tN3b9u5CkmHYG338zkzd/3rdq5CZnxaBXENstQUlWny52XS1Wc/a/onpaap738goz2iUmQCAMlSqEavu13fw5cEAYlENvIgZJ2pg52LkIL28CQlQAJFudL3sHMZknAVIpVZ01K9n3p0sLM/6X6pik98Sg1hiU6rrKiJP8Hokg4dZ4kh08/fJCVmB8pS6BF/xOTP+yQlys84UmJiVaTJn5dJ7ofKUjrzZz8zzXnzMml9PmPT0ch9w2P6z/t6MgAc1DkryZk6J3/eJCWds6cvVKHaws7+5Pn9EB+RDr6spnSVFfUiGVk09HlB8km+mZ1dydP7IfE2g1jCcol1D83+PTL9mV6rgxJSY4IfHr9t5yok96JenWalTR0evy+zogb+fG32IYcccsh1yV8yVvuM53mbsQAAAABJRU5ErkJggg==" width="328" height="328" alt="">
+        <span class="contact-label">ВКонтакте</span>
+      </a>
+      <a class="contact-link" href="https://t.me/VkusZdorovyaa" target="_blank" rel="noopener">
+        <img class="contact-qr" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUgAAAFIAQAAAAAab1qeAAACFUlEQVR4nO1awa7jIBCzV/3/X/Ye7CHJnppIfW/oDqpQIywBljV4Bii82f68CxzkIAc5yP8C+QIA+r9AARQhCgB1jPz2OndBvgCYLxCE6XQHHSMfmv1rkWQIJCJNRZwe+ezsX4R8nT/CnEUJ8YLcZUfdkKIIgjz4/cHZd0dGn0uRjp71vUY+NPv3Ic1nhEif66Ko9IdEd9nR7yJ5zjfpE8m9/hncZUcdkARJAgLpzo0EGY12WGd/ZPwnYzSFSBOKUJdKd9lRBz6REKp0hEAlnIbgXXbUAGklqogEIeZkohSaG6xzA2SyoajTdAJl5pUkfvT5botfOgVKp+6UuZUmfj7xS6kqWZUOnAytGD7vIwXIzsgHOwG5bKepLz3wn86NBPkYcqGp3OecR7eRlWKaW6wsXqPPW8jU511TsptHmfqq1ndY52ZIUZAgF5ITQQWdiqAt1rkP0hXPI3lfIbQobbLO5sh1f1S+CWIZUMcAjl+6n78TR8hMHTnq5OTvT/1nDvYKoAKVqNpnnd2Rqz6fUJl79+Owr4vjbXbUI9+sj/Wr248q2m2zowb6rFcg8vU75Ys5XujeZUcN+FzvQ6Sq0JNVoB8//wDJ5Tpt4xM4SUI2UD3W2R55eR+Ck+Ws0pKmHvIYGYdEyS/DKoKOPt9GXt6HuPjB5ZHm/v028vI+JM9DkDha9I5feug/f3z2QQ5ykIPcF/kXakzivtwiOvoAAAAASUVORK5CYII=" width="328" height="328" alt="">
+        <span class="contact-label">Telegram</span>
+      </a>
+    </div>
+    <span class="page-no">10 / 10</span>
+  </section>
 </main>
 
 <div class="bar" id="bar">
   <button class="nav-btn" type="button" id="prev" aria-label="Предыдущий слайд">←</button>
   <div class="progress" aria-hidden="true"><i id="progress"></i></div>
-  <span class="counter" id="counter">1 / 9</span>
+  <span class="counter" id="counter">1 / 10</span>
   <button class="nav-btn" type="button" id="next" aria-label="Следующий слайд">→</button>
   <button class="tool-btn" type="button" id="notes-btn" aria-pressed="false">Текст выступления</button>
   <button class="tool-btn" type="button" id="fs-btn">На весь экран</button>
@@ -636,7 +667,7 @@ body.with-notes .stage, body.with-notes .bar { width: min(100%, calc((70vh - 100
   /* ---------- текст выступления ---------- */
   const NOTES = [
     ['Здравствуйте! Мы представляем «Вкус здоровья» — бесплатный сайт о правильном питании. Мы собрали в одном месте всё, что обычно приходится искать по разным приложениям: калькулятор калорий и ИМТ, конструктор рациона, рецепты с подсчитанным КБЖУ, сканер продуктов по штрихкоду, дневник питания и сообщество единомышленников.',
-     'Сайт работает прямо в браузере, его можно установить на телефон как приложение, и он открывается в России без VPN. Это не макет: за ним стоит настоящая база данных, регистрация с подтверждением почты и админ-панель. О том, как он устроен, расскажем ближе к концу.'],
+     'Сайт работает прямо в браузере, его можно установить на телефон как приложение, и он открывается в России без VPN. Ближе к концу покажем, что доступно гостю, участнику и администратору.'],
     ['Прежде чем рассказывать о сайте, давайте разберём, почему он нужен. Вокруг питания много мифов: «не есть после шести», «жиры делают толстым», «углеводы — враг фигуры», «детокс очищает организм», «если на упаковке написано „фитнес“, значит полезно». Из-за них люди садятся на жёсткие диеты, срываются и разочаровываются.',
      'На деле всё проще: важен баланс калорий за день, жиры и углеводы нужны организму, а состав продукта нужно читать, а не верить надписи на упаковке. Наш сайт как раз и помогает принимать такие решения на основе цифр, а не мифов. Нажмите на карточки, чтобы увидеть правду.'],
     ['Основа сайта — инструменты расчёта. Калькулятор определяет индекс массы тела по шкале ВОЗ и дневную норму калорий по формуле Миффлина — Сан Жеора, раскладывает её на белки, жиры и углеводы и считает норму воды. Справа живой пример: двигайте рост и вес, и ИМТ пересчитается сразу.',
@@ -649,10 +680,11 @@ body.with-notes .stage, body.with-notes .bar { width: min(100%, calc((70vh - 100
      'Получается, что для полной картины человеку нужно три-четыре разных сервиса, и ни один из них не учитывает его аллергии сразу везде. «Вкус здоровья» закрывает эти задачи в одном месте, бесплатно и без установки. Сравнение сделано по типам сервисов, а не по конкретным приложениям: у отдельных из них набор функций может отличаться.'],
     ['А теперь небольшой интерактив. Ответьте на семь вопросов о правильном питании — после каждого ответа появится пояснение. Все вопросы основаны на рекомендациях Всемирной организации здравоохранения.',
      'Если хотите, можно отвечать всем залом: я зачитываю вопрос, вы голосуете, а потом смотрим правильный ответ.'],
-    ['Теперь о том, как сайт устроен. Страницы написаны на чистых HTML, CSS и JavaScript без фреймворков и лежат на GitHub Pages. Серверная часть — Supabase: это база данных PostgreSQL, регистрация с кодом из письма, хранилище файлов и серверные функции. Сейчас в проекте 40 страниц, 28 таблиц и 52 правила доступа, а хостинг и база не стоят нам ни рубля.',
-     'Главное здесь — безопасность. Права проверяет не сайт, а сама база: для каждой таблицы записано, кто что может читать и менять. На слайде можно переключить роль и увидеть разницу. Дневник, вес и аллергии видит только владелец — даже администратор их не видит. Личную переписку читают только участники беседы. Администратор видит почты и очередь проверки: фото, рецепты, товары и жалобы.'],
+    ['Сайт можно открыть без регистрации. Гостям доступны рецепты, статьи, калькулятор, подбор рациона и сканер. После входа можно общаться, участвовать в челленджах и пользоваться дневником на разных устройствах.',
+     'Переключите роль справа, чтобы увидеть разницу. Участники могут добавлять рецепты и товары, а администраторы проверяют эти материалы и разбирают жалобы.'],
     ['Итак, почему именно мы. Во-первых, всё в одном месте: расчёт, рацион, рецепты, сканер, дневник и общение. Во-вторых, это бесплатно, без рекламы и работает в России без VPN. В-третьих, сайт подстраивается под человека: учитывает аллергии и тип питания и ведёт к цели в безопасном темпе.',
      'В-четвёртых, он помогает не бросить: челленджи, достижения и отчёт за неделю дают повод возвращаться. И в-пятых, сайт безопасен и растёт сам: личные данные видит только владелец, а участники пополняют базу товаров и рецептов под присмотром администраторов.'],
+    ['Здесь три QR-кода: на сайт «Вкус здоровья», нашу страницу ВКонтакте и канал в Telegram. Если вы открыли презентацию на телефоне, нажмите на нужную карточку.'],
   ];
 
   const slides = [...document.querySelectorAll('.slide')];
@@ -662,13 +694,14 @@ body.with-notes .stage, body.with-notes .bar { width: min(100%, calc((70vh - 100
     if (no) no.textContent = `${i + 1} / ${slides.length}`;
   });
   const $ = (id) => document.getElementById(id);
+  const mobileLayout = matchMedia('(max-width: 760px), (max-height: 420px) and (max-width: 900px)');
   let index = 0;
 
   function show(i, fromHash) {
     index = Math.max(0, Math.min(slides.length - 1, i));
     slides.forEach((s, k) => {
       s.classList.toggle('active', k === index);
-      s.setAttribute('aria-hidden', String(k !== index));
+      s.setAttribute('aria-hidden', String(!mobileLayout.matches && k !== index));
     });
     $('counter').textContent = `${index + 1} / ${slides.length}`;
     $('progress').style.width = `${((index + 1) / slides.length) * 100}%`;
@@ -688,6 +721,7 @@ body.with-notes .stage, body.with-notes .bar { width: min(100%, calc((70vh - 100
   $('prev').addEventListener('click', () => show(index - 1));
   $('next').addEventListener('click', () => show(index + 1));
   window.addEventListener('hashchange', () => show(fromHash(), true));
+  mobileLayout.addEventListener('change', () => show(index, true));
   document.addEventListener('keydown', (e) => {
     if (e.target.matches('input, textarea')) return;
     if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); show(index + 1); }
@@ -798,21 +832,19 @@ body.with-notes .stage, body.with-notes .bar { width: min(100%, calc((70vh - 100
   $('ch-reset').addEventListener('click', () => { chDay = 0; renderChallenge(); });
   renderChallenge();
 
-  /* ---------- как устроено: кто что видит (гость, участник, администратор) ---------- */
+  /* ---------- 8. возможности гостя, участника и администратора ---------- */
   const ACCESS = [
-    ['Форум, рецепты, статьи, чужие профили', [1, 1, 1]],
-    ['Калькулятор, рацион, сканер', [1, 1, 1]],
-    ['Свой дневник, вес, цель и аллергии', ['только в своём браузере', 'с любого устройства', 'с любого устройства']],
-    ['Чужой дневник, вес и аллергии', [0, 0, 0]],
-    ['Писать на форуме и в чатах, челленджи', [0, 1, 1]],
-    ['Чужая личная переписка', [0, 0, [0, 'кроме сообщения, на которое пожаловались']]],
-    ['Почты пользователей, очередь проверки, жалобы', [0, 0, 1]],
+    ['Рецепты, статьи и чтение форума', [1, 1, 1]],
+    ['Калькулятор, рацион и сканер', [1, 1, 1]],
+    ['Личный дневник и цели', ['в этом браузере', 'на разных устройствах', 'на разных устройствах']],
+    ['Общение и участие в челленджах', [0, 1, 1]],
+    ['Добавление рецептов и товаров', [0, 1, 1]],
+    ['Проверка материалов и жалоб', [0, 0, 1]],
   ];
   function renderAccess(role) {
     $('access').innerHTML = ACCESS.map(([text, by]) => {
-      const raw = by[role];
-      const v = Array.isArray(raw) ? raw[0] : raw;
-      const note = Array.isArray(raw) ? raw[1] : typeof raw === 'string' ? raw : '';
+      const v = by[role];
+      const note = typeof v === 'string' ? v : '';
       return `<li class="${v ? '' : 'no'}"><span aria-hidden="true">${v ? '✅' : '🚫'}</span><span>${text}${note ? `<small>${note}</small>` : ''}<span class="sr">${v ? ' — доступно' : ' — недоступно'}</span></span></li>`;
     }).join('');
   }
